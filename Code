@@ -1,0 +1,37 @@
+/* Configure the system clock */
+SystemClock_Config();
+
+/* USER CODE BEGIN SysInit */
+/* USER CODE END SysInit */
+
+/* Initialize all configured peripherals */
+MX_GPIO_Init();
+
+/* USER CODE BEGIN 2 */
+/* USER CODE END 2 */
+
+/* Infinite loop */
+/* USER CODE BEGIN WHILE */
+while (1)
+{
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
+    HAL_Delay(2000);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
+    
+    if(flag==1){
+        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+        HAL_Delay(300);
+    }
+    else if(flag==0){
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
+    }
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+}
+/* USER CODE END 3 */
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+    flag=1;
+}
